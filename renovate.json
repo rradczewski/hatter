@@ -5,7 +5,9 @@
     "docker:enableMajor",
     "helpers:pinGitHubActionDigests"
   ],
-  "dependencyDashboard": true,
+  "dependencyDashboard": {
+    "enabled": true
+  },
   "automerge": true,
   "automergeType": "branch",
   "minimumReleaseAge": "14 days",
