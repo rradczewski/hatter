@@ -94,10 +94,6 @@ discover_base_images: (_ensure "yq" YQ_VERSION)
   #!/bin/env bash
   set -xeuo pipefail
 
-  manifest_hash() {
-    skopeo inspect --raw "docker://$1" | sha256sum | cut -d' ' -f1
-  }
-
   maintained_tags() {
     local REPO="$1"
     local SUFFIX="$2"
@@ -105,13 +101,13 @@ discover_base_images: (_ensure "yq" YQ_VERSION)
     local VERSIONS
     VERSIONS=$(skopeo list-tags "docker://$REPO" | yq -p json '.Tags[]' | grep -E '^[0-9]+$' | sort -n)
 
-    local RAWHIDE_HASH RAWHIDE_VERSION=""
-    RAWHIDE_HASH=$(manifest_hash "$REPO:rawhide")
-    for VERSION in $VERSIONS; do
-      if [ "$(manifest_hash "$REPO:$VERSION")" == "$RAWHIDE_HASH" ]; then
-        RAWHIDE_VERSION="$VERSION"
-      fi
-    done
+    # Not every repo publishes a numeric tag for rawhide, so derive its version
+    # from the dist tag of the kernel it ships (e.g. "...fc46.x86_64" -> 46)
+    local RAWHIDE_VERSION
+    RAWHIDE_VERSION=$(
+      skopeo inspect --format '{{ "{{index .Labels \"ostree.linux\"}}" }}' "docker://$REPO:rawhide" \
+        | sed -nE 's/.*\.fc([0-9]+)\..*/\1/p'
+    )
     if [ -z "$RAWHIDE_VERSION" ]; then
       echo "Could not determine the rawhide version of $REPO" >&2
       exit 1
