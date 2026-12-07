@@ -6,7 +6,7 @@ BASE_DIR="$( cd "$( dirname "$(realpath "$BASH_SOURCE")" )/../" && pwd )"
 source "$BASE_DIR/_tooling/render_snippets.sh"
 source "$BASE_DIR/_tooling/build_image_version.sh"
 
-BASE_IMAGE=quay.io/fedora/fedora-coreos:44.20260913.3.2@sha256:fc025291309d4a3c096ab072414966bccdcdc05d5cf40e81ab4b39326bf7d113
+BASE_IMAGE=quay.io/fedora/fedora-coreos:45.20261118.3.1@sha256:e936aceab105c8c3317aa42dedb1f2838ab78aee6f89a4dec7ac14130620adce
 VERSION=$(build_image_version "$BASE_IMAGE")
 
 render_hat() {
