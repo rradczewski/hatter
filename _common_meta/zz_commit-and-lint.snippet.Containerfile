@@ -1,1 +1,1 @@
-RUN bootc container lint && ostree container commit
+RUN bootc container lint
