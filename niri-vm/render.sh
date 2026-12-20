@@ -6,7 +6,7 @@ BASE_DIR="$( cd "$( dirname "$(realpath "$BASH_SOURCE")" )/../" && pwd )"
 source "$BASE_DIR/_tooling/render_snippets.sh"
 source "$BASE_DIR/_tooling/build_image_version.sh"
 
-BASE_IMAGE=ghcr.io/rradczewski/hatter/base/fedora-ostree-desktops/base-atomic:45-now@sha256:29ed96ceff866722a69a3da8d2830fdafcb780db444746356f2364d7169592d5
+BASE_IMAGE=ghcr.io/rradczewski/hatter/base/fedora-ostree-desktops/base-atomic:45-now@sha256:a765d795fead44afb485b8e7080c13766d2f2745d5f4cd11f8289a5fe568ca2d
 VERSION=$(build_image_version "$BASE_IMAGE")
 
 render_hat() {
